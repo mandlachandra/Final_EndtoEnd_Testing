@@ -1,4 +1,4 @@
-nums = [10,20,30,40]
+vnums = [10,20,30,40]
 
 #1.append()
 nums.append(50)

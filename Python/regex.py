@@ -1,110 +1,41 @@
-
-
-
-#
-# #extract only numbers
-# numbers = re.findall(r'\d+',url)
-#
-# #combine in one string
-# only_numbers = ''.join(numbers)
-# print("Extracted numbers:",only_numbers)
-#
-# #extract only upper case
-# uppercase_letter = re.findall(r'[A-Z]',url)
-#
-# #join and print
-# result = ''.join(uppercase_letter)
-# print(result)
-#
-# #extract only lower case
-# lowercase_letter = re.findall(r'[a-z]',url)
-#
-# #join
-# output = ''.join(lowercase_letter)
-# print(output)
-
-# import re
-#
-# # Find all uppercase letters
-# print("Uppercase letters:", re.findall(r'[A-Z]', url))
-#
-# # Find all digits
-# print("All numbers:", re.findall(r'\d+', url))
-#
-# # Find all lowercase letters
-# print("Lowercase letters:", re.findall(r'[a-z]', url))
-#
-# # Find all special characters (non-alphanumeric)
-# print("Special characters:", re.findall(r'[^a-zA-Z0-9]', url))
-#
-# # Find all words
-# print("Words:", re.findall(r'\w+', url))
-#
-# match = re.search(r'meeting_\w+', url)
-# if match:
-#     print("Meeting pattern found:", match.group())
-#
-# match = re.match(r'https', url)
-# if match:
-#     print("Starts with 'https':", match.group())
-#
-# # Replace all digits with '*'
-# print("Digits replaced:", re.sub(r'\d', '*', url))
-#
-# # Remove special characters
-# print("Only alphanumerics:", re.sub(r'[^a-zA-Z0-9]', '', url))
-#
-# # Split by special characters
-# print("Split by non-alphanum:", re.split(r'[^a-zA-Z0-9]', url))
-#
-# # Split by '&' (common URL param delimiter)
-# print("Split by '&':", re.split(r'&', url))
-#
-# pattern = re.compile(r'[A-Z]+')
-# print("Compiled pattern result:", pattern.findall(url))
-#
-# for match in re.finditer(r'\d+', url):
-#     print("Number found:", match.group(), "at position:", match.span())
-
 import re
 
 #match
-result = re.match(r"hello",'hello world')
-print(result.group())
+text = "Hello123"
+match = re.match(r"Hello",text)
+print(match.group())
 
 #search
-result = re.search(r"love","i am indian and i love my country")
-print(result.group())
-
-#fullmatch
-result = re.fullmatch(r"\d{4}","1234")
+text1 = "abc123xyz"
+result = re.search(r"\d+",text1)
 print(result.group())
 
 #findall
-result = re.findall(r"\d","my number is 12345")
-print(result)
+text2 = "abc 123 def 456"
+numbers = re.findall(r"\d+",text2)
+print(numbers)
 
-#finditer
-result = re.finditer(r"\d","123abc45")
-for match in result:
-    print(match.group(),"at index",match.start())
+#split()
+text2 = "apple,banana;cherry orange"
+fruits = re.split(r"[ ,;]",text2)
+print(fruits)
 
-#split
-result = re.split(r"\s","python is great")
+import re
+from collections import Counter
 
-#subn
-result = re.subn(r"\d","#","user1234")
-print(result)
-print(result)
 
-#sub
-result = re.sub(r"\d","#","User123")
-print(result)
+def word_frequency(text: str) -> dict:
+    # Remove special characters and convert to lowercase
+    cleaned = re.sub(r'[^a-zA-Z\s]', '', text).lower()
 
-#subn
-result = re.subn(r"\d","#","user1234")
-print(result)
+    # Split into words
+    words = cleaned.split()
 
-#“Implemented Selenium Grid for parallel and cross-browser testing,
-# reducing execution time and ensuring application compatibility across multiple environments.”
+    # Count word frequency
+    return dict(Counter(words))
 
+
+# Example usage
+text = "hello! Hello@ testing# Testing! one$ two*"
+output = word_frequency(text)
+print(output)
